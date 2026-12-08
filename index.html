@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#00504E">
+<title>Тест Белбина — определите свою роль в команде</title>
+<style>
+:root{
+  --teal:#00504E; --teal-l:#00706D; --teal-bg:#EAF2F1;
+  --orange:#EE4923; --orange-bg:#FDEEEA;
+  --ink:#16211F; --muted:#65746F; --line:#DCE4E3; --bg:#F4F7F7;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5;
+  font-family:Geologica,Calibri,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:16px;overflow-x:hidden}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px calc(48px + env(safe-area-inset-bottom))}
+header{text-align:center;padding:10px 0 4px}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);font-weight:700}
+h1{font-size:clamp(24px,6vw,32px);margin:6px 0 10px;color:var(--teal);font-weight:700;line-height:1.15}
+h2{font-size:clamp(18px,4.5vw,20px);color:var(--teal);margin:0 0 12px;font-weight:700}
+h3{font-size:15px;margin:18px 0 8px;color:var(--teal);font-weight:700}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin-bottom:6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 16px;
+  box-shadow:0 1px 3px rgba(0,80,78,.06)}
+@media(min-width:600px){.card{padding:24px}}
+.note{background:var(--teal-bg);border-left:4px solid var(--teal);padding:12px 14px;
+  border-radius:0 10px 10px 0;font-size:15px;margin:14px 0}
+.note.warn{background:var(--orange-bg);border-left-color:var(--orange)}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:15px 20px;font-size:16px;
+  font-weight:700;cursor:pointer;font-family:inherit;transition:.15s;min-height:52px}
+@media(min-width:600px){.btn{display:inline-block;width:auto;padding:13px 26px}}
+.btn.primary{background:var(--teal);color:#fff}
+.btn.primary:active{background:var(--orange)}
+.btn.primary:disabled{background:#A9BCBA;color:#fff;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+.btn.ghost:active{background:var(--teal-bg)}
+.nav{display:flex;gap:10px;align-items:stretch;margin-top:18px;flex-wrap:wrap}
+@media(min-width:600px){.nav{flex-wrap:nowrap;align-items:center}}
+.nav .btn{flex:0 0 auto}
+@media(max-width:599px){.nav .btn{flex:1 1 45%}}
+.nav .btn.grow{flex:1 1 100%;order:3}
+@media(min-width:600px){.nav .btn.grow{order:0;flex:0 0 auto}}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:12px 0 20px}
+.bar>i{display:block;height:100%;background:var(--orange);border-radius:99px;transition:width .3s}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.qhead .part{font-size:14px;color:var(--muted)}
+.qtitle{font-size:16px;font-weight:700;color:var(--teal);margin:14px 0 2px}
+.qsub{font-size:13px;color:var(--muted);margin-bottom:6px}
+.item{padding:14px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.itext{font-size:15px;margin-bottom:12px}
+@media(min-width:600px){.itext{font-size:16px;margin-bottom:10px}}
+.letter{display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;
+  background:var(--teal-bg);color:var(--teal);border-radius:6px;font-weight:700;font-size:13px;
+  margin-right:8px;vertical-align:middle}
+.ctrl{display:flex;align-items:center;gap:12px}
+.ctrl input[type=range]{flex:1;accent-color:var(--teal);height:36px;cursor:pointer;margin:0;min-width:0}
+.ctrl input[type=number]{width:64px;padding:10px 6px;border:1.5px solid var(--line);border-radius:10px;
+  font-size:16px;font-family:inherit;text-align:center;flex:0 0 auto;background:#fff;color:var(--ink)}
+.ctrl input[type=number]:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:12px 14px;border-radius:10px;background:var(--teal-bg);font-size:14px;min-width:0}
+.sum.bad{background:var(--orange-bg);color:#8A2A12}
+.sum b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.hidden{display:none}
+.badge{display:inline-block;background:var(--orange);color:#fff;font-size:13px;font-weight:700;
+  padding:5px 12px;border-radius:99px;letter-spacing:.04em;text-transform:uppercase}
+.cat{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:20px 0 6px}
+.chart{margin:14px 0 4px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px 10px;align-items:center;
+  margin-bottom:10px;font-size:14px}
+.crow .cname{font-weight:600;grid-column:1/-1}
+.ctrack{grid-column:1/-1;background:#E7EEED;border-radius:99px;height:14px;overflow:hidden}
+@media(min-width:480px){
+  .crow{grid-template-columns:minmax(120px,1fr) 60px 44px}
+  .crow .cname{grid-column:auto}
+  .ctrack{grid-column:auto}
+}
+.ctrack>i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.crow.top .ctrack>i{background:var(--orange)}
+.cval{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.twrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:0 16px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--teal);font-weight:700;background:var(--teal-bg)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.rolebox{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.rolebox.lead{border-color:var(--orange);border-width:2px}
+footer{text-align:center;font-size:12px;color:var(--muted);margin-top:24px;line-height:1.6}
+@media print{.btn,.bar,.nav,.noprint{display:none!important}body{background:#fff;font-size:12px}
+  .card{border:0;box-shadow:none;padding:0}.twrap{margin:0;padding:0}table{min-width:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Определите свою роль в команде</div>
+  <h1>Тест Белбина</h1>
+</header>
+
+<!-- СТАРТ -->
+<section class="card" id="screen-intro">
+  <p><b>Распределите 10 баллов между утверждениями, которые, по вашему мнению, лучше всего
+  характеризуют ваше поведение в группе.</b></p>
+  <p>Если вы согласны с утверждением полностью, можете отдать ему все 10 баллов — остальным
+  тогда достаётся 0.</p>
+  <div class="note"><b>Совет для достоверного результата:</b> распределяйте баллы как
+  <b>5 / 3 / 2</b> между тремя близкими вам утверждениями, а не отдавайте все 10 одному.</div>
+  <p>Отвечайте так, как вы обычно ведёте себя в рабочей группе, а не так, было бы правильно
+  или удобно выглядеть. Всего 7 частей, в каждой по 8 утверждений. Обычно это занимает
+  15–20 минут.</p>
+  <div style="margin-top:18px">
+    <button class="btn primary" id="btn-start">Начать тест</button>
+  </div>
+  <p style="font-size:13px;color:var(--muted);margin:12px 0 0">Ответы сохраняются в этом браузере:
+  можно закрыть страницу и продолжить позже.</p>
+</section>
+
+<!-- ТЕСТ -->
+<section class="card hidden" id="screen-test">
+  <div class="bar"><i id="progress"></i></div>
+  <div id="blocks"></div>
+  <div class="nav">
+    <button class="btn ghost" id="btn-prev">Назад</button>
+    <button class="btn primary" id="btn-next">Далее</button>
+    <div class="sum grow" id="sumbox">
+      <span id="summsg">Распределите 10 баллов в этой части</span>
+      <b id="sumval">0 / 10</b>
+    </div>
+  </div>
+</section>
+
+<!-- РЕЗУЛЬТАТ -->
+<section class="card hidden" id="screen-result"></section>
+
+<footer>Методика «Командные роли» Р. М. Мерерида Белбина (опросник самовосприятия, 8 ролей).<br>
+Результат отражает то, как вы сами видите своё поведение, и носит ориентировочный характер.
+Для оценки сотрудников используйте его как тему для разговора, а не как основание
+для кадрового решения.</footer>
+</div>
+<script>
+/* ==== РОЛИ (названия и группировка — по презентации «Как собрать команду») ==== */
+const ROLES={
+CO:{n:"Координатор",cat:"Люди",
+ fun:["Выясняет, что действительно важно для команды","Продвигает принятие решений","Поручает дело человеку, у которого это лучше получается"],
+ str:["Выясняет цели и удерживает их","Организует людей и распределяет задачи","Способствует принятию общих решений"],
+ wk:["Может выглядеть манипулирующим","Склонен перекладывать свою часть работы на других"],
+ adv:["Держите часть работы на себе: делегирование не должно превращаться в самоустранение.","Проверяйте, что решение действительно принято всеми, а не только озвучено."],
+ mix:["Нужен Аналитик, который проверит решения на прочность","Нужен Мотиватор, который задаст темп"]},
+TW:{n:"Душа команды",cat:"Люди",
+ fun:["Поддержка и забота","Снятие напряжения","Выстраивание командных процессов"],
+ str:["Сотрудничество и дипломатичность","Умение слушать, учитывает настроение группы","Сглаживает трения"],
+ wk:["В критической ситуации медлит с решением","Избегает необходимого конфликта","Ради согласия уступает в главном"],
+ adv:["Учитесь отделять дискомфорт от ущерба: необходимое решение надо принять, даже если оно неприятно.","Ваш голос важнее всего именно в спорный момент, а не только в спокойном обсуждении."],
+ mix:["Нужен Мотиватор, который возьмёт неприятные решения","Нужен Аналитик для жёсткой оценки фактов"]},
+RI:{n:"Исследователь ресурсов",cat:"Люди",
+ fun:["Изучение возможностей","Установление внешних контактов","Развитие связей"],
+ str:["Находит возможности и ресурсы вне группы","Энергия в переговорах и знакомствах","Быстро откликается на новое"],
+ wk:["Быстро теряет интерес, когда первичный азарт прошёл","Чрезмерно оптимистичен","Начатое не всегда доводит до конца"],
+ adv:["Ваша польза — поток внешних возможностей наружу: приносите найденное команде сразу.","Ставьте контрольные точки по уже начатым делам, иначе за новыми связями потеряете старые."],
+ mix:["Нужен Контролёр качества, который доведёт начатое до конца","Нужен Координатор, который удержит фокус цели"]},
+SH:{n:"Мотиватор",cat:"Задачи",
+ fun:["Привнесение драйва","Преодоление трудностей","Мотивирование и ведение команды за собой"],
+ str:["Высокая энергия и ориентация на результат","Препятствия подстёгивают, а не останавливают","Преодолевает инерцию и самодовольство"],
+ wk:["Давит на людей, может задеть самолюбие","Нетерпелив к медлительным","Провоцирует конфликты ради темпа"],
+ adv:["Направляйте давление на задачи, а не на людей: «что не работает» вместо «кто виноват».","Давайте человеку секунду на реакцию до того, как озвучите свой вывод."],
+ mix:["Нужна Душа команды, которая снимет созданный темпом накал","Нужен Аналитик, чтобы скорость не обошла факты"]},
+IM:{n:"Исполнитель",cat:"Задачи",
+ fun:["Воплощение идей и решений","Решение практических задач","Систематичное и эффективное выполнение работы"],
+ str:["Надёжность и дисциплина","Превращает решение в порядок действий","Предсказуемый результат"],
+ wk:["Ригиден, с трудом принимает необдуманные на его взгляд новшества","Медленно перестраивается при внезапных переменах"],
+ adv:["Оставьте запас на перемены: не каждое новшество безрассудно, часть стоит попробовать до того, как картина станет полной.","Ваш вклад — предсказуемость, берегите её, но не ценой отказа от нового."],
+ mix:["Нужен Генератор идей, который даёт то, что вы превращаете в порядок","Нужен Исследователь ресурсов для притока нового"]},
+CF:{n:"Контролёр качества",cat:"Задачи",
+ fun:["Доведение проекта до завершения","Выявление ошибок","Внимание к деталям"],
+ str:["Находит ошибки и упущения других","Чувствителен к качеству и срокам","Доводит работу до конца"],
+ wk:["Тревожится больше, чем того требуют обстоятельства","Неохотно делегирует","Тяжело отказывается от лишней доработки"],
+ adv:["Введите заранее согласованный критерий готовности: перфекционизм не должен съедать срок, который вы же и защищаете.","Ваш контроль спасает репутацию команды — дозируйте его, чтобы его принимали, а не терпели."],
+ mix:["Нужен Генератор идей, чтобы стремление к идеалу не тормозило поиск","Нужен Мотиватор для темпа"]},
+PL:{n:"Генератор идей",cat:"Идеи",
+ fun:["Решение сложных проблем","Генерирование оригинальных идей","Изобретение нового"],
+ str:["Оригинальность и богатое воображение","Решает сложную проблему нестандартно","Находит выход там, где другие видят тупик"],
+ wk:["Пренебрегает деталями и практической стороной","Держит свои размышления при себе, объясняет неохотно","Плохо переносит давление времени и жёсткие рамки"],
+ adv:["Ваша ценность — идеи, а не их оформление: передайте проработку и оформление тем, кто в этом силён.","Готовьте короткое «что это даёт и что нужно сделать» к каждой идее — так её возьмут в работу."],
+ mix:["Нужны Исполнитель и Контролёр качества, которые превратят идеи в план и проверят его","Нужен Координатор, который донесёт идеи до группы"]},
+ME:{n:"Аналитик",cat:"Идеи",
+ fun:["Анализ и оценка идей","Стратегическое планирование","Вынесение беспристрастных суждений"],
+ str:["Развитое критическое мышление и здравый смысл","Видит все варианты, останавливает безрассудные решения","Объективность, устойчивость к давлению"],
+ wk:["Не умеет воодушевлять и «продавать» решения","Критикует резче, чем нужно для дела","Медленно включается, пока не разберётся в фактах"],
+ adv:["Дополняйте отказ альтернативой: не только «это не сработает», но и «что можно вместо этого».","Говорите раньше: критика после вложенных усилий стоит дороже, чем до них."],
+ mix:["Нужен Мотиватор, который задаст темп","Нужен Генератор идей, который породит то, что вы оцениваете"]},
+EX:{n:"Эксперт",cat:"Идеи",
+ fun:["Проверка технических нюансов","Работа в рамках своей специализации","Передача конкретных знаний команде"],
+ str:["Глубокая профессиональная экспертиза","Даёт точную техническую оценку","Передает знания команде"],
+ wk:["Видит задачу только со своей профессиональной стороны","Спорит о деталях, упуская общую цель","Недооценивает смежные ограничения"],
+ adv:["Опирайтесь на экспертизу в своей зоне, но сверяйтесь с общей целью задачи — технически верное решение не всегда полезное для команды.","Объясняйте выводы на языке результата, а не терминов."],
+ mix:["Не измеряется этим опросником — роль видна по профилю и специализации","Полезно дополнить Координатором, который свяжет экспертизу с целями группы"]}
+};
+
+/* ==== КЛЮЧ: буква утверждения -> роль (из таблицы переноса баллов) ==== */
+const KEY={
+SH:["Е","Д","В","Б","Г","Ж","А"],
+TW:["Б","Е","Д","А","В","Б","З"],
+ME:["З","Г","Ж","В","А","Д","Б"],
+IM:["Ж","А","З","Г","Б","Е","Д"],
+CO:["Г","Б","А","З","Е","В","Ж"],
+RI:["А","В","Е","Ж","Д","З","Г"],
+PL:["В","Ж","Г","Д","З","А","Е"],
+CF:["Д","З","Б","Е","Ж","Г","В"]};
+
+/* ==== ВОПРОСЫ (тексты — из файла «Тест на роли в команде.xlsx») ==== */
+const BLOCKS=[
+{q:"1. Что, по вашему мнению, вы можете привнести в групповую работу?",
+ it:["Вы быстро находите новые возможности решения проблемы.",
+     "Вы можете хорошо работать со множеством людей.",
+     "Вы способны выдвигать новые идеи.",
+     "Вы способны помочь людям выдвинуть их идеи.",
+     "Вы способны очень эффективно работать, и вам нравится интенсивная работа.",
+     "Вы согласны быть непопулярным, если это приведёт к хорошим результатам.",
+     "Вы работаете быстро в привычной обстановке.",
+     "У вас нет предубеждений, вы всегда признаёте возможность альтернативы."]},
+{q:"2. Мои недостатки, которые могут проявиться в командной работе:",
+ it:["Вы очень напряжены, пока всё не продумано, не проведено, не проконтролировано.",
+     "Вы даёте слишком большую свободу действий людям, точку зрения которых считаете обоснованной.",
+     "У вас есть слабость много говорить самому, пока в группе не появятся новые идеи.",
+     "Ваш собственный взгляд на вещи мешает вам разделить энтузиазм коллег.",
+     "Если вам нужно чего-либо достичь, вы бываете авторитарны.",
+     "Вам трудно поставить себя в позицию руководителя, так как вы боитесь разрушить атмосферу сотрудничества в группе.",
+     "Вы сильно увлекаетесь собственными идеями и теряете нить происходящего в группе.",
+     "Ваши коллеги считают, что вы слишком беспокоитесь о несущественных деталях и переживаете, что ничего не получится."]},
+{q:"3. Когда вы включены в работу с другими:",
+ it:["Вы влияете на людей, не подавляя их.",
+     "Вы очень внимательны, так что ошибок из-за небрежности быть не может.",
+     "Вы готовы настаивать на каких-либо действиях, чтобы не потерять время и не упустить из виду главную цель.",
+     "У вас всегда есть оригинальные идеи.",
+     "Вы всегда готовы поддержать в общих интересах хорошее предложение.",
+     "Вы очень внимательно относитесь к общим идеям и предложениям.",
+     "Окружающим нравится ваша холодная рассудительность.",
+     "Вам можно доверить проследить за тем, чтобы вся основная работа была выполнена."]},
+{q:"4. В групповой работе для вас характерно:",
+ it:["Вы очень хотите хорошо знать своих коллег.",
+     "Вы спокойно разделяете взгляды окружающих или придерживаетесь взглядов меньшинства.",
+     "У вас всегда найдутся весомые аргументы, чтобы опровергнуть ошибочные положения.",
+     "Вы думаете, что способны хорошо выполнить работу, если её план сразу же надо приводить в действие.",
+     "У вас есть склонность избегать очевидного и предлагать что-то неожиданное.",
+     "Всё, что вы делаете, вы стараетесь довести до совершенства.",
+     "Вы готовы устанавливать контакты и вне группы.",
+     "Хотя вас интересуют все точки зрения, вы не колеблясь можете принять собственное решение, если это необходимо."]},
+{q:"5. Вы можете получить удовольствие от своей работы, потому что:",
+ it:["Вам нравится анализировать ситуации и искать правильный выбор.",
+     "Вам нравится находить практическое решение проблем.",
+     "Вам нравится чувствовать, что вы влияете на установление хороших взаимоотношений.",
+     "Вам приятно, если вы оказываете сильное влияние при принятии решений.",
+     "У вас есть возможность общаться с людьми, которые могут предложить что-то новое.",
+     "Вы можете добиться согласия людей по поводу различных аспектов выполнения работы.",
+     "Вам нравится сосредоточивать внимание на выполнении поставленных задач.",
+     "Вам нравится работать в области, где можно применять воображение и творческие способности."]},
+{q:"6. Если вы неожиданно получили трудное задание, которое нужно выполнить в ограниченное время и с незнакомыми людьми:",
+ it:["Вы будете чувствовать себя загнанным в угол, пока не найдёте выход из тупика и не выработаете линию поведения.",
+     "Вы будете работать с тем, у кого окажется наилучшее решение, даже если он вам несимпатичен.",
+     "Вы попытаетесь найти людей, между которыми сможете разделить это задание на части, тем самым уменьшив объём работы.",
+     "Ваше врождённое чувство времени не позволит вам отстать от графика.",
+     "Вы верите, что будете спокойно, максимально реализуя свои способности, идти прямо к цели.",
+     "Вы будете добиваться намеченной цели вопреки любым затруднениям.",
+     "Вы готовы взять осуществление работы на себя, если увидите, что группа с ней не справляется.",
+     "Вы способны начать дискуссию с целью стимулирования появления новых мыслей, способствующих решению проблемы."]},
+{q:"7. Что касается проблем, которые у вас возникают, когда вы работаете в группе:",
+ it:["Вы всегда выказываете нетерпение, когда кто-то тормозит процесс.",
+     "Некоторые люди критикуют вас за то, что вы слишком много анализируете и вам не хватает интуиции.",
+     "Ваше желание убедиться, что работа выполняется на самом высоком уровне, вызывает недовольство.",
+     "Вам очень быстро всё надоедает, и вы надеетесь только на одного-двух человек, которые могут вас воодушевить.",
+     "Вам трудно начать работу, если вы чётко не представляете своей цели.",
+     "Иногда вам бывает трудно объяснить другим какие-либо сложные вещи, которые приходят вам на ум.",
+     "Вы понимаете, что требуете от других сделать то, чего сами сделать не можете.",
+     "Если вы наталкиваетесь на реальное сопротивление, то вам трудно чётко изложить свою точку зрения."]}];
+const LET=["А","Б","В","Г","Д","Е","Ж","З"];
+/* ==== ЛОГИКА ==== */
+const KEYNAME="belbin_v2";
+let answers=load(), cur=0;
+
+function fresh(){return BLOCKS.map(()=>[0,0,0,0,0,0,0,0]);}
+function load(){
+  try{const a=JSON.parse(localStorage.getItem(KEYNAME)||"null");
+    if(!Array.isArray(a)||a.length!==BLOCKS.length)return fresh();
+    return a.map((b,i)=>{const n=fresh()[i];
+      b.forEach((v,j)=>{if(j<8){const x=parseInt(v,10);n[j]=isNaN(x)?0:Math.max(0,Math.min(10,x));}});
+      return n;});
+  }catch(e){return fresh();}
+}
+function save(){try{localStorage.setItem(KEYNAME,JSON.stringify(answers));}catch(e){}}
+
+const S={intro:document.getElementById("screen-intro"),
+         test:document.getElementById("screen-test"),
+         res:document.getElementById("screen-result")};
+function show(k){for(const x in S)S[x].classList.toggle("hidden",x!==k);
+  window.scrollTo(0,0); if(k==="res")document.getElementById("progress")&&0;}
+
+const blocksEl=document.getElementById("blocks");
+BLOCKS.forEach((b,bi)=>{
+  const sec=document.createElement("section");
+  sec.className="block"; sec.dataset.i=bi; if(bi>0)sec.classList.add("hidden");
+  let h='<div class="qhead"><h2>Часть '+(bi+1)+' из '+BLOCKS.length+'</h2>'+
+        '<span class="part">Распределено: <b class="pscore">0</b> из 10</span></div>'+
+        '<div class="qtitle">'+esc(b.q)+'</div>'+
+        '<div class="qsub">Всего 10 баллов на все восемь утверждений. Больше 10 набрать нельзя — поле само ограничит остаток. Рекомендуем схему 5 / 3 / 2.</div>';
+  b.it.forEach((t,qi)=>{
+    const v=answers[bi][qi];
+    h+='<div class="item"><div class="itext"><span class="letter">'+LET[qi]+'</span>'+esc(t)+'</div>'+
+       '<div class="ctrl"><input type="range" min="0" max="10" step="1" value="'+v+'" '+
+       'data-b="'+bi+'" data-q="'+qi+'" class="rng" aria-label="Баллы, утверждение '+LET[qi]+'">'+
+       '<input type="number" min="0" max="10" step="1" value="'+v+'" inputmode="numeric" '+
+       'data-b="'+bi+'" data-q="'+qi+'" class="num" aria-label="Число баллов, утверждение '+LET[qi]+'"></div></div>';
+  });
+  sec.innerHTML=h; blocksEl.appendChild(sec);
+});
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function secOf(bi){return blocksEl.querySelector('.block[data-i="'+bi+'"]');}
+function total(bi){return answers[bi].reduce((a,b)=>a+b,0);}
+
+blocksEl.addEventListener("input",e=>{
+  const t=e.target; if(!t.dataset||t.dataset.b===undefined)return;
+  const bi=+t.dataset.b, qi=+t.dataset.q;
+  let v=parseInt(t.value,10); if(isNaN(v))v=0;
+  // потолок для этого утверждения: сколько осталось свободных баллов до 10 в блоке
+  const others=total(bi)-answers[bi][qi];
+  const maxFree=Math.max(0,10-others);
+  v=Math.max(0,Math.min(maxFree,v));
+  answers[bi][qi]=v; save();
+  const sec=secOf(bi);
+  const r=sec.querySelector('.rng[data-q="'+qi+'"]'), n=sec.querySelector('.num[data-q="'+qi+'"]');
+  if(r.value!=v)r.value=v;
+  if(n.value!=v)n.value=v;
+  refresh(bi);
+});
+
+function refresh(bi){
+  const t=total(bi), ok=t===10;
+  secOf(bi).querySelector(".pscore").textContent=t;
+  document.getElementById("sumval").textContent=t+" / 10";
+  const box=document.getElementById("sumbox");
+  box.classList.toggle("bad",!ok);
+  document.getElementById("summsg").textContent = ok
+    ? "Часть "+(bi+1)+" заполнена"
+    : (t<10 ? "Добавьте ещё баллов: "+(10-t) : "Уберите лишних баллов: "+(t-10));
+  document.getElementById("btn-next").disabled=!ok;
+  document.getElementById("progress").style.width=(bi/BLOCKS.length*100)+"%";
+}
+
+function goto(i){
+  cur=Math.max(0,Math.min(BLOCKS.length-1,i));
+  Array.prototype.forEach.call(blocksEl.children,(s,k)=>s.classList.toggle("hidden",k!==cur));
+  document.getElementById("btn-prev").style.visibility=cur===0?"hidden":"visible";
+  document.getElementById("btn-next").textContent=cur===BLOCKS.length-1?"Показать результат":"Далее";
+  refresh(cur);
+}
+document.getElementById("btn-start").onclick=()=>{show("test");goto(cur);};
+document.getElementById("btn-prev").onclick=()=>goto(cur-1);
+document.getElementById("btn-next").onclick=()=>{
+  if(total(cur)!==10)return;
+  if(cur<BLOCKS.length-1){goto(cur+1);return;}
+  document.getElementById("progress").style.width="100%";
+  renderResult(); show("res");
+};
+
+function score(){
+  const r={}; for(const k in ROLES)r[k]=0;
+  for(const role in KEY)KEY[role].forEach((letter,bi)=>{
+    const qi=LET.indexOf(letter);
+    if(qi>=0)r[role]+=answers[bi][qi]||0;
+  });
+  return r;
+}
+
+function roleCard(k,lead){
+  const R=ROLES[k];
+  let h='<div class="rolebox'+(lead?" lead":"")+'">';
+  h+='<h3 style="margin-top:0">'+esc(R.n)+(lead?' <span class="badge">ведущая</span>':'')+'</h3>';
+  h+='<p style="font-size:14px;margin-bottom:8px"><b>Что делает:</b> '+R.fun.map(esc).join("; ")+'.</p>';
+  h+='<p style="font-size:14px;margin-bottom:8px"><b>Сильные стороны:</b> '+R.str.map(esc).join("; ")+'.</p>';
+  h+='<p style="font-size:14px;margin-bottom:8px"><b>Что учитывать:</b> '+R.wk.map(esc).join("; ")+'.</p>';
+  if(lead)h+='<p style="font-size:14px;margin-bottom:8px"><b>Рекомендации:</b></p><ul>'+
+             R.adv.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>";
+  h+='<p style="font-size:14px;margin:0"><b>Чем дополнить:</b> '+R.mix.map(esc).join("; ")+'.</p></div>';
+  return h;
+}
+
+function renderResult(){
+  const r=score();
+  const main=Object.keys(KEY);
+  const order=main.slice().sort((a,b)=>r[b]-r[a]);
+  const max=r[order[0]];
+  const top=order.filter(k=>r[k]===max);
+  const filled=BLOCKS.every((b,bi)=>total(bi)===10);
+  let h='<div class="kicker">Результат</div><h1 style="font-size:clamp(22px,5.5vw,28px)">Ваши ведущие роли</h1>';
+  if(!filled)h+='<div class="note warn"><b>Внимание.</b> Не во всех частях распределено ровно 10 баллов, '+
+    'поэтому результат ориентировочный. Заполните части полностью, если нужна точная оценка.</div>';
+
+  h+='<p style="margin-top:14px">Ведущие роли — те, по которым у вас наибольшие суммы. '+
+     'Обычно человек легко переключается между первыми двумя-тремя; остальные принимать на себя существенно сложнее.</p>';
+  h+='<div style="margin:12px 0 4px">'+top.map(k=>'<span class="badge">'+esc(ROLES[k].n)+'</span>').join(" ")+'</div>';
+
+  h+='<h2 style="margin-top:22px">Профиль по восьми ролям</h2>';
+  h+='<div class="qsub">Всего по тесту распределяется 70 баллов.</div><div class="chart">';
+  order.forEach(k=>{
+    h+='<div class="crow'+(r[k]===max?" top":"")+'"><div class="cname">'+esc(ROLES[k].n)+
+       ' <span style="font-weight:400;color:var(--muted)">'+ROLES[k].cat+'</span></div>'+
+       '<div class="ctrack"><i style="width:'+Math.round(r[k]/70*100)+'%"></i></div>'+
+       '<div class="cval">'+r[k]+'</div></div>';
+  });
+  h+='</div>';
+
+  h+='<h2 style="margin-top:24px">Разбор ролей</h2>';
+  order.slice(0,3).forEach((k,i)=>{h+=roleCard(k,i===0);});
+
+  h+='<h2 style="margin-top:22px">Все роли</h2>';
+  ["Идеи","Люди","Задачи"].forEach(cat=>{
+    h+='<div class="cat">'+cat+'</div>';
+    Object.keys(ROLES).filter(k=>ROLES[k].cat===cat).forEach(k=>{
+      h+=roleCard(k,false);
+    });
+  });
+
+  h+='<h2 style="margin-top:22px">Таблица баллов</h2>';
+  h+='<div class="twrap"><table><tr><th>Роль</th><th>Категория</th><th>Балл</th><th>По частям 1–7</th></tr>';
+  order.forEach(k=>{
+    const parts=KEY[k].map((L,bi)=>answers[bi][LET.indexOf(L)]||0).join(" + ");
+    h+='<tr><td><b>'+esc(ROLES[k].n)+'</b></td><td>'+ROLES[k].cat+'</td><td class="n">'+r[k]+
+       '</td><td>'+parts+' = '+r[k]+'</td></tr>';
+  });
+  h+='</table></div>';
+
+  h+='<div class="note"><b>Как использовать результат.</b> Опросник Белбина измеряет то, как вы сами '+
+     'видите своё поведение, а не объективную компетентность. Сопоставьте его с наблюдением коллег '+
+     'и руководителя: ценны и совпадения, и особенно расхождения. Роль «Эксперт» этим опросником '+
+     'не измеряется — её определяют по профилю подготовки и специализации.</div>';
+
+  h+='<div class="nav"><button class="btn primary" onclick="window.print()">Печать / PDF</button>'+
+     '<button class="btn ghost" id="btn-restart">Пройти заново</button></div>';
+
+  S.res.innerHTML=h;
+  document.getElementById("btn-restart").onclick=()=>{
+    if(!confirm("Сбросить все ответы и начать заново?"))return;
+    answers=fresh(); save(); cur=0;
+    blocksEl.querySelectorAll(".rng,.num").forEach(el=>el.value=0);
+    goto(0); show("intro");
+    document.getElementById("btn-start").textContent="Начать тест";
+  };
+}
+
+if(answers.some(b=>b.some(v=>v>0)))document.getElementById("btn-start").textContent="Продолжить тест";
+goto(0);
+</script>
+</body>
+</html>
